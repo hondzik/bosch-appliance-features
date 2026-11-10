@@ -3,9 +3,9 @@ import { state } from 'lit/decorators.js';
 import { boschFeatureEntitiesMap, boschEntitiesMap, EBoschEntity } from '../const/BoschEntities';
 import { getDeviceEntityIds } from '../utils/deviceEntities';
 import { resolveEntityPrefix } from '../utils/entityPrefix';
+import type { EBoschFeature } from '../const/BoschFeatures';
 import type { FeatureConfig, BoschEntity } from './BoschFeaturesTypes';
 import type { HomeAssistant } from './HomeAssistant';
-import type { EBoschFeature } from '../const/BoschFeatures';
 import type { HassEntity } from 'home-assistant-js-websocket';
 
 export abstract class BaseBoschFeature extends LitElement {
