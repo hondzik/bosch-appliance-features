@@ -5,7 +5,7 @@ import { getDeviceEntityIds } from '../utils/deviceEntities';
 import { resolveEntityPrefix } from '../utils/entityPrefix';
 import type { EBoschFeature } from '../const/BoschFeatures';
 import type { FeatureConfig, BoschEntity } from './BoschFeaturesTypes';
-import type { HomeAssistant } from './HomeAssistant';
+import type { HomeAssistant, LovelaceCardFeatureContext } from 'custom-card-helpers';
 import type { HassEntity } from 'home-assistant-js-websocket';
 
 export abstract class BaseBoschFeature extends LitElement {

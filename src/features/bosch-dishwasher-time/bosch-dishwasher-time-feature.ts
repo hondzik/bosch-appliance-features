@@ -5,8 +5,8 @@ import { EBoschFeature } from '../../const/BoschFeatures';
 import { BaseBoschFeature } from '../../types/BaseBoschFeature';
 import { BoschDishwasherTimeFeatureStyles } from './bosch-dishwasher-time-styles';
 import type { BoschDishwasherTimeFeatureConfig } from '../../types/BoschFeaturesTypes';
-import type { HomeAssistant } from '../../types/HomeAssistant';
 import type { LovelaceGridOptions } from '../../types/LovelaceGrigOptions';
+import type { HomeAssistant, LovelaceCardFeature, LovelaceCardFeatureConstructor, LovelaceCardFeatureContext, LovelaceCardFeatureEditor } from 'custom-card-helpers';
 import type { HassEntity } from 'home-assistant-js-websocket';
 import type { TemplateResult, CSSResultGroup } from 'lit';
 import './bosch-dishwasher-time-editor';
@@ -146,8 +146,8 @@ export class BoschDishwasherTimeFeature extends BaseBoschFeature implements Love
     return `${hours}:${minutes.toString().padStart(2, '0')}`;
   }
 
-  static getConfigElement(): HTMLElement {
-    return document.createElement('bosch-dishwasher-time-editor');
+  static getConfigElement(): LovelaceCardFeatureEditor {
+    return document.createElement('bosch-dishwasher-time-editor') as LovelaceCardFeatureEditor;
   }
 
   public static getStubConfig(): BoschDishwasherTimeFeatureConfig {
@@ -168,6 +168,8 @@ export class BoschDishwasherTimeFeature extends BaseBoschFeature implements Love
     };
   }
 }
+
+BoschDishwasherTimeFeature satisfies LovelaceCardFeatureConstructor;
 
 // Register the feature in the global customCardFeatures array
 window.customCardFeatures ||= [];

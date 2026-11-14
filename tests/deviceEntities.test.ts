@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { getDeviceEntityIds } from '../src/utils/deviceEntities';
-import type { HomeAssistant } from '../src/types/HomeAssistant';
+import type { EntityRegistryDisplayEntry, HomeAssistant } from 'custom-card-helpers';
 
-function makeHass(entities: Record<string, { device_id?: string }>): HomeAssistant {
+function makeHass(entities: Record<string, Partial<EntityRegistryDisplayEntry>>): HomeAssistant {
   return { entities } as unknown as HomeAssistant;
 }
 

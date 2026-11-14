@@ -4,11 +4,11 @@ import { BoschBaseEditor } from '../../types/BaseBoschFeatureEditor';
 import { CommonEditorStyles } from '../common/bosch-styles';
 import { BoschDishwasherTimeEditorStyles } from './bosch-dishwasher-time-styles';
 import type { BoschDishwasherTimeFeatureConfig } from '../../types/BoschFeaturesTypes';
-import type { HomeAssistant } from '../../types/HomeAssistant';
+import type { HomeAssistant, LovelaceCardFeatureEditor } from 'custom-card-helpers';
 import type { TemplateResult, CSSResultGroup } from 'lit';
 
 @customElement('bosch-dishwasher-time-editor')
-export class BoschDishwasherTimeEditor extends BoschBaseEditor {
+export class BoschDishwasherTimeEditor extends BoschBaseEditor implements LovelaceCardFeatureEditor {
   @property({ attribute: false })
   hass?: HomeAssistant;
 

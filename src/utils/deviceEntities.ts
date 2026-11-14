@@ -1,4 +1,4 @@
-import type { HomeAssistant } from '../types/HomeAssistant';
+import type { HomeAssistant } from 'custom-card-helpers';
 
 export function getDeviceEntityIds(hass: HomeAssistant, entityId: string | undefined): string[] {
   const entities = hass.entities ?? {};

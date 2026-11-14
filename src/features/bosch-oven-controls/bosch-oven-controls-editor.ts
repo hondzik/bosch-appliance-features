@@ -4,11 +4,11 @@ import { BoschBaseEditor } from '../../types/BaseBoschFeatureEditor';
 import { CommonEditorStyles } from '../common/bosch-styles';
 import { BoschOvenControlsEditorStyles } from './bosch-oven-controls-styles';
 import type { BoschOvenControlsFeatureConfig } from '../../types/BoschFeaturesTypes';
-import type { HomeAssistant } from '../../types/HomeAssistant';
+import type { HomeAssistant, LovelaceCardFeatureEditor } from 'custom-card-helpers';
 import type { TemplateResult, CSSResultGroup } from 'lit';
 
 @customElement('bosch-oven-controls-editor')
-export class BoschOvenControlsEditor extends BoschBaseEditor {
+export class BoschOvenControlsEditor extends BoschBaseEditor implements LovelaceCardFeatureEditor {
   @property({ attribute: false })
   hass?: HomeAssistant;
 

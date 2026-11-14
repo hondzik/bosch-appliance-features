@@ -4,8 +4,8 @@ import { EBoschFeature } from '../../const/BoschFeatures';
 import { BaseBoschFeature } from '../../types/BaseBoschFeature';
 import { BoschOvenControlsFeatureStyles } from './bosch-oven-controls-styles';
 import type { BoschOvenControlsFeatureConfig } from '../../types/BoschFeaturesTypes';
-import type { HomeAssistant } from '../../types/HomeAssistant';
 import type { LovelaceGridOptions } from '../../types/LovelaceGrigOptions';
+import type { HomeAssistant, LovelaceCardFeature, LovelaceCardFeatureConstructor, LovelaceCardFeatureContext, LovelaceCardFeatureEditor } from 'custom-card-helpers';
 import type { HassEntity } from 'home-assistant-js-websocket';
 import type { TemplateResult, CSSResultGroup } from 'lit';
 import './bosch-oven-controls-editor';
@@ -87,8 +87,8 @@ switch.bosch_hsg636xs6_68a40e80aee4_cooking_oven_setting_sabbathmode
     };
   }
 
-  static getConfigElement(): HTMLElement {
-    return document.createElement('bosch-oven-controls-editor');
+  static getConfigElement(): LovelaceCardFeatureEditor {
+    return document.createElement('bosch-oven-controls-editor') as LovelaceCardFeatureEditor;
   }
 
   static getStubConfig(): BoschOvenControlsFeatureConfig {
@@ -108,6 +108,8 @@ switch.bosch_hsg636xs6_68a40e80aee4_cooking_oven_setting_sabbathmode
     return BoschOvenControlsFeatureStyles;
   }
 }
+
+BoschOvenControlsFeature satisfies LovelaceCardFeatureConstructor;
 
 window.customCardFeatures ||= [];
 window.customCardFeatures.push({

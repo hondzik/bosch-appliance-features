@@ -8,8 +8,8 @@ import { renderBoschIcon } from '../../utils/boschIcon';
 import { CommonFeatureButtonBarStyles } from '../common/bosch-styles';
 import { BoschDishwasherProgramsFeatureStyles } from './bosch-dishwasher-programs-styles';
 import type { BoschDishwasherProgramsFeatureConfig } from '../../types/BoschFeaturesTypes';
-import type { HomeAssistant } from '../../types/HomeAssistant';
 import type { LovelaceGridOptions } from '../../types/LovelaceGrigOptions';
+import type { HomeAssistant, LovelaceCardFeature, LovelaceCardFeatureConstructor, LovelaceCardFeatureContext, LovelaceCardFeatureEditor } from 'custom-card-helpers';
 import type { HassEntity } from 'home-assistant-js-websocket';
 import type { TemplateResult, CSSResultGroup } from 'lit';
 import './bosch-dishwasher-programs-editor';
@@ -117,8 +117,8 @@ export class BoschDishwasherProgramsFeature extends BaseBoschFeature implements 
     };
   }
 
-  public static getConfigElement(): HTMLElement {
-    return document.createElement('bosch-dishwasher-programs-editor');
+  public static getConfigElement(): LovelaceCardFeatureEditor {
+    return document.createElement('bosch-dishwasher-programs-editor') as LovelaceCardFeatureEditor;
   }
 
   public static getStubConfig(): BoschDishwasherProgramsFeatureConfig {
@@ -138,6 +138,8 @@ export class BoschDishwasherProgramsFeature extends BaseBoschFeature implements 
     };
   }
 }
+
+BoschDishwasherProgramsFeature satisfies LovelaceCardFeatureConstructor;
 
 window.customCardFeatures ||= [];
 window.customCardFeatures.push({

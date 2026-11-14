@@ -8,13 +8,13 @@ import { resolveEntityPrefix } from '../../utils/entityPrefix';
 import { CommonEditorStyles } from '../common/bosch-styles';
 import type { BoschSortableListItem } from '../../components/bosch-sortable-list/bosch-sortable-list';
 import type { BoschDishwasherProgramsFeatureConfig } from '../../types/BoschFeaturesTypes';
-import type { HomeAssistant } from '../../types/HomeAssistant';
+import type { HomeAssistant, LovelaceCardFeatureContext, LovelaceCardFeatureEditor } from 'custom-card-helpers';
 import type { HassEntity } from 'home-assistant-js-websocket';
 import type { CSSResultGroup, TemplateResult } from 'lit-element';
 import '../../components/bosch-sortable-list/bosch-sortable-list';
 
 @customElement('bosch-dishwasher-programs-editor')
-export class BoschDishwasherProgramsEditor extends BoschBaseEditor {
+export class BoschDishwasherProgramsEditor extends BoschBaseEditor implements LovelaceCardFeatureEditor {
   @property({ attribute: false })
   hass?: HomeAssistant;
 
