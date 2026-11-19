@@ -4,14 +4,14 @@ import { boschFeatureEntitiesMap, boschEntitiesMap, EBoschEntity } from '../cons
 import { getDeviceEntityIds } from '../utils/deviceEntities';
 import { resolveEntityPrefix } from '../utils/entityPrefix';
 import type { EBoschFeature } from '../const/BoschFeatures';
-import type { FeatureConfig, BoschEntity } from './BoschFeaturesTypes';
-import type { HomeAssistant, LovelaceCardFeatureContext } from 'custom-card-helpers';
+import type { BoschEntity } from './BoschFeaturesTypes';
+import type { HomeAssistant, LovelaceCardFeatureConfig, LovelaceCardFeatureContext } from 'custom-card-helpers';
 import type { HassEntity } from 'home-assistant-js-websocket';
 
 export abstract class BaseBoschFeature extends LitElement {
   public abstract hass?: HomeAssistant;
   public abstract context?: LovelaceCardFeatureContext;
-  protected abstract _config?: FeatureConfig;
+  protected abstract _config?: LovelaceCardFeatureConfig;
   protected abstract feature: EBoschFeature;
   protected abstract entityPrefixLength: number;
 

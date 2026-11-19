@@ -46,8 +46,7 @@ export class BoschDishwasherProgramsEditor extends BoschBaseEditor implements Lo
 
   private label(fullOptionId: string, key: string): string {
     const stateObj = this.programsStateObj;
-    const hass = this.hass as unknown as { formatEntityState?: (s: HassEntity, v: string) => string };
-    const translated = stateObj && hass.formatEntityState ? hass.formatEntityState(stateObj, fullOptionId) : undefined;
+    const translated = stateObj && this.hass?.formatEntityState ? this.hass?.formatEntityState(stateObj, fullOptionId) : undefined;
     return translated || boschDishwasherAllProgramsMap.get(key)?.name || key;
   }
 

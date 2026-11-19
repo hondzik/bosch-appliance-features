@@ -80,8 +80,7 @@ export class BoschDishwasherProgramsFeature extends BaseBoschFeature implements 
     const isPending = this.getPending('program') === fullProgram;
     const program = boschDishwasherAllProgramsMap.get(key);
     const stateObj = this.getLinkedEntityState(EBoschEntity.programs);
-    const hass = this.hass as unknown as { formatEntityState?: (s: HassEntity, v: string) => string };
-    const title = (stateObj && hass.formatEntityState?.(stateObj, fullProgram)) || program?.name || key;
+    const title = (stateObj && this.hass?.formatEntityState?.(stateObj, fullProgram)) || program?.name || key;
     const classes = [fullProgram == this.program ? 'active' : '', this.controlsDisabled || (this.hasPendingAction && !isPending) ? 'unavailable' : '', isPending ? 'pending' : '']
       .join(' ')
       .trim();

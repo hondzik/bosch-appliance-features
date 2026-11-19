@@ -1,10 +1,10 @@
+import { fireEvent } from 'custom-card-helpers';
 import { html, LitElement } from 'lit';
 import setupCustomLocalize from '../localize';
-import type { FeatureConfig } from './BoschFeaturesTypes';
-import type { HomeAssistant } from 'custom-card-helpers';
+import type { HomeAssistant, LovelaceCardFeatureConfig } from 'custom-card-helpers';
 import type { TemplateResult } from 'lit';
 
-export abstract class BoschBaseEditor<TConfig extends FeatureConfig = FeatureConfig> extends LitElement {
+export abstract class BoschBaseEditor<TConfig extends LovelaceCardFeatureConfig = LovelaceCardFeatureConfig> extends LitElement {
   protected abstract config: TConfig;
   protected abstract hass?: HomeAssistant;
   protected abstract feature: string;
@@ -37,12 +37,6 @@ export abstract class BoschBaseEditor<TConfig extends FeatureConfig = FeatureCon
 
   protected _updateConfig(newConfig: any): void {
     this.config = newConfig;
-    this.dispatchEvent(
-      new CustomEvent('config-changed', {
-        detail: { config: this.config },
-        bubbles: true,
-        composed: true,
-      }),
-    );
+    fireEvent(this, 'config-changed', { config: this.config });
   }
 }
